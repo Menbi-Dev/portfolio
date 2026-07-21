@@ -1,0 +1,384 @@
+:root {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  background: #fff;
+  color: #272829;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #149ddd;
+  text-decoration: underline;
+}
+
+.project-link:hover {
+  color: #0f75b0;
+}
+
+.skills .progress.decorated {
+  margin-bottom: 24px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 157, 221, 0.12),
+    rgba(20, 157, 221, 0.02)
+  );
+  box-shadow: inset 0 0 0 1px rgba(20, 157, 221, 0.15);
+}
+
+.skills .progress.decorated .skill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #0a1225;
+}
+
+.skills .progress-bar-wrap {
+  background: rgba(20, 157, 221, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 14px;
+}
+
+.skills .progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transition: width 0.8s ease;
+}
+
+.skills .progress-bar.progress-react {
+  background: linear-gradient(90deg, #61dafb, #0b76bc);
+}
+
+.skills .progress-bar.progress-sql {
+  background: linear-gradient(90deg, #f29111, #7b4d1f);
+}
+
+.skills .progress-bar.progress-api {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+}
+
+/* Header and top navigation overrides */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: 100%;
+  padding: 10px 20px;
+  background: #ffffff;
+  color: #272829;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  z-index: 999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.header ~ main,
+.header ~ #footer {
+  margin-left: 0;
+  padding-top: 110px;
+}
+
+.header-top {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.header .logo {
+  margin-bottom: 0;
+}
+
+.header .logo h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #272829;
+}
+
+.navmenu {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.navmenu ul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.navmenu li {
+  list-style: none;
+}
+
+.navmenu a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #272829;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  color: #ffffff;
+  background: #149ddd;
+}
+
+.navmenu .navicon {
+  margin-right: 6px;
+}
+
+.header .header-toggle {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  color: #272829;
+  background: #f4f4f4;
+}
+
+.header .header-toggle:hover {
+  background: #e2e2e2;
+}
+
+.header .social-links {
+  display: none;
+}
+
+.contact-links {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-links a {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #149ddd;
+  color: #ffffff;
+  border-radius: 50%;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.contact-links a:hover {
+  transform: translateY(-2px);
+  background: #0f75b0;
+}
+
+.contact-links a {
+  color: #ffffff !important;
+}
+
+.contact-links a i {
+  color: #ffffff !important;
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  font-size: 18px !important;
+}
+
+.chat-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.chat-panel {
+  width: 320px;
+  max-width: calc(100vw - 48px);
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.chat-widget.open .chat-panel {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.chat-header {
+  padding: 16px 18px;
+  background: #149ddd;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #f7fbff;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 84%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.chat-message.bot {
+  align-self: flex-start;
+  background: #eaf4ff;
+  color: #0c3f6e;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: #149ddd;
+  color: #ffffff;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #edf2f8;
+  background: #ffffff;
+}
+
+.chat-input input {
+  flex: 1;
+  border: 1px solid #dce7f5;
+  padding: 10px 14px;
+  border-radius: 999px;
+  outline: none;
+  font-size: 14px;
+}
+
+.chat-input button {
+  border: none;
+  background: #149ddd;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.chat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: #149ddd;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 16px 40px rgba(20, 157, 221, 0.2);
+}
+
+.chat-toggle i {
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .chat-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .chat-panel {
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (max-width: 1199px) {
+  .header ~ main,
+  .header ~ #footer {
+    padding-top: 140px;
+  }
+
+  .navmenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    display: none;
+    padding: 16px 20px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .navmenu.active {
+    display: block;
+  }
+
+  .navmenu ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .header-top {
+    width: 100%;
+  }
+}
